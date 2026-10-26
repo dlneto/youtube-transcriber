@@ -1,10 +1,18 @@
 import os
+import sys
 import subprocess
 import datetime
 from pathlib import Path
 
 from dotenv import load_dotenv
 from groq import Groq
+
+
+# Evita caracteres quebrados (ex: "â¬‡") no terminal do Windows
+try:
+    sys.stdout.reconfigure(encoding="utf-8")
+except Exception:
+    pass
 
 
 # =========================
@@ -71,9 +79,16 @@ def baixar_audio(url):
     print("\n⬇ Baixando áudio da live...")
 
     comando = [
-        "yt-dlp",
+        sys.executable,
+        "-m",
+        "yt_dlp",
+        "--remote-components",
+        "ejs:github",
         "-f",
-        "140",
+        "bestaudio[language^=pt]/bestaudio",
+        "-x",
+        "--audio-format",
+        "m4a",
         "-o",
         str(arquivo),
         url
