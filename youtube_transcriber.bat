@@ -1,10 +1,9 @@
-```bat
 @echo off
 chcp 65001 >nul
 title YAH Transcriber
 color 0A
 
-cd /d "C:\Users\Paola\youtube-transcriber"
+cd /d "%~dp0"
 
 echo ============================================
 echo              YAH TRANSCRIBER
@@ -13,7 +12,7 @@ echo.
 
 if not exist ".venv\Scripts\python.exe" (
     echo ERRO: Ambiente Python nao encontrado.
-    echo Verifique a pasta .venv.
+    echo Execute instalar.bat primeiro.
     echo.
     pause
     exit /b 1
@@ -21,6 +20,14 @@ if not exist ".venv\Scripts\python.exe" (
 
 if not exist "transcriber.py" (
     echo ERRO: Arquivo transcriber.py nao encontrado.
+    echo.
+    pause
+    exit /b 1
+)
+
+if not exist ".env" (
+    echo ERRO: Arquivo .env nao encontrado.
+    echo Crie o .env com a linha GROQ_API_KEY=sua_chave
     echo.
     pause
     exit /b 1
@@ -41,4 +48,3 @@ if errorlevel 1 (
 
 echo.
 pause
-```

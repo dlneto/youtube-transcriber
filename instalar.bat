@@ -94,7 +94,7 @@ if errorlevel 1 goto Erro
 echo.
 echo ============================================
 echo Instalacao concluida com sucesso!
-echo Agora voce pode executar executar.bat.
+echo Agora voce pode executar youtube_transcriber.bat.
 echo ============================================
 pause
 exit /b 0
